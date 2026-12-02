@@ -1,15 +1,23 @@
 class Solution {
 public:
     vector<int> transformArray(vector<int>& nums) {
-        int even=0;
+        int left=0;
+        int right=nums.size()-1;
+        while(left<=right){
+            if(nums[left]%2==0){
+                left++;
+            }
+            else if(nums[right]%2!=0){
+                right--;
+            }
+            else{
+                swap(nums[left], nums[right]);
+                left++;
+                right--;
+            }
+        }
         for(int &n: nums){
-            if(n%2==0) even++;
-        }
-        for(int i=0; i<even; i++){
-           nums[i]=0;
-        }
-        for(int j=even; j<nums.size(); j++){
-            nums[j]=1;
+            n=(n%2==0)? 0: 1;
         }
         return nums;
     }
